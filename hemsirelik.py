@@ -107,7 +107,7 @@ def puanla(sozlu_cevaplar):
     return genel, gelisim
 
 st.sidebar.title("📱 Hemşirelik Katılım (QR)")
-url = st.sidebar.text_input("Genel Yayın Linki:", value="https://sosyal-hizmet-mulakat-vqibjyfrjnvwyts9rypry3.streamlit.app/")
+url = st.sidebar.text_input("Genel Yayın Linki:", value="https://https://mulakat-apqr98fyvzmeevc6zfrvcq.streamlit.app/")
 st.sidebar.image(qr_olustur(url), caption="Telefon Kamerasını Tutun", width=260)
 st.sidebar.markdown(f"**Aktif Link:** [{url}]({url})")
 
