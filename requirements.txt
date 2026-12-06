@@ -1,0 +1,6 @@
+streamlit
+openai-whisper
+edge-tts
+qrcode[pil]
+scipy
+numpy
