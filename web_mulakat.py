@@ -100,6 +100,9 @@ s1, s2, s3 = st.tabs(["1. Tek Yönlü Mülakat (7 Soru)", "2. Yönetici Paneli",
 
 with s1:
 url = st.sidebar.text_input("Genel Yayın Linki:", value="https://streamlit.app")
+st.sidebar.title("📱 Salondan Katılım (QR)")
+url = st.sidebar.text_input("Genel Yayın Linki:", value="https://streamlit.app")
+st.sidebar.image(qr_olustur(url), caption="Telefon Kamerasını Tutun", width=260)
         for i, q in enumerate(SORULAR, 1):
             st.markdown(f"#### {q['tur']}")
             sahne_gorseli("🤝", q["tur"], "Sosyal Hizmet Uzmanı Mülakat Sorusu", "#1e3a8a", "#2563eb")
