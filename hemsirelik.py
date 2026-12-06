@@ -55,6 +55,7 @@ SORULAR = [
      "soru": "Gece nöbetinde aynı anda birden fazla hastanın acil ihtiyacı oluştuğunda ve üzerinizde sürekli 'hadi hadi' baskısı varken işinizi nasıl yönetirsiniz?",
      "kriter": ["sakin", "soğukkanlı", "öncelik", "acil", "plan", "ekip", "destek", "odak", "hata", "nefes"], "yasak": ["paniklerim", "bırakırım"]}
 ]
+
 def kucult(s):
     return s.replace("I", "ı").replace("İ", "i").lower()
 
@@ -105,15 +106,12 @@ def puanla(sozlu_cevaplar):
     if sp.get("S7", 0) < 65: gelisim.append("Nöbet stresi ve aciliyet önceliklendirmesi")
     return genel, gelisim
 
-st.sidebar.title("📱 Salondan Katılım (QR)")
-log_dosya = BASE / "tunel.log"
-eslesme = re.search(r"https://[a-zA-Z0-9-]+\.trycloudflare\.com", log_dosya.read_text(errors="ignore") if log_dosya.exists() else "")
-url = st.sidebar.text_input("Genel Yayın Linki:", value=eslesme.group(0) if eslesme else "http://localhost:8501")
+st.sidebar.title("📱 Hemşirelik Katılım (QR)")
+url = st.sidebar.text_input("Genel Yayın Linki:", value="https://sosyal-hizmet-mulakat-vqibjyfrjnvwyts9rypry3.streamlit.app/")
 st.sidebar.image(qr_olustur(url), caption="Telefon Kamerasını Tutun", width=260)
 st.sidebar.markdown(f"**Aktif Link:** [{url}]({url})")
 
 s1, s2, s3 = st.tabs(["🩺 1. AI Sözlü Mülakat (7 Soru)", "🏆 2. Yönetici Paneli", "🎯 3. Hasta İletişimi Arenası (10 Soru)"])
-
 with s1:
     st.subheader("🩺 Hemşirelik Bölümü — AI Sözlü Mülakat (7 Soru)")
     ad = st.text_input("Adınız, Soyadınız ve Sınıfınız (Örn: Elif Kaya - 2. Sınıf):", key="aday_ad")
@@ -138,27 +136,25 @@ with s1:
             genel, gelisim = puanla(s_cev)
             g_metin = "Geliştirilebilir Yanlar: " + ", ".join(gelisim) if gelisim else "Tüm klinik iletişim ve yetkinlik alanlarında güçlü performans"
             kayit = {"Aday": ad, "Saat": datetime.now().strftime("%H:%M"), "Genel Puan": genel, "Gelisim": g_metin}
-            dosya = OUT / f"mul_{int(time.time()*1000)}_{re.sub(r'[^a-zA-Z0-9]+', '_', ad)}.json"
+            dosya = OUT / f"hemsire_mul_{int(time.time()*1000)}_{re.sub(r'[^a-zA-Z0-9]+', '_', ad)}.json"
             dosya.write_text(json.dumps(kayit, ensure_ascii=False, indent=2), encoding="utf-8")
             st.balloons()
             st.success(f"Tebrikler {ad}! Hemşirelik Mülakat Puanınız: {genel}/100")
 
 with s2:
-    st.subheader("🏆 Yönetici & Akademisyen Değerlendirme Paneli (%50 AI Mülakat + %50 İletişim Arenası)")
+    st.subheader("🏆 Hemşirelik Yönetici Değerlendirme Paneli (%50 AI Mülakat + %50 İletişim Arenası)")
     if st.button("🔄 Tüm Sonuçları Yenile"):
         st.rerun()
     mul_map = {}
-    for f in sorted(OUT.glob("*.json")):
-        if f.name.startswith("oyun_") or f.name == "iletisim_oyun.json":
-            continue
+    for f in sorted(OUT.glob("hemsire_mul_*.json")):
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
-            ak = str(d.get("Aday", d.get("ad", "-"))).strip()
-            mul_map[ak.lower()] = (ak, float(d.get("Genel Puan", d.get("genel", 0))), d.get("Gelisim", "-"))
+            ak = str(d.get("Aday", "-")).strip()
+            mul_map[ak.lower()] = (ak, float(d.get("Genel Puan", 0)), d.get("Gelisim", "-"))
         except Exception:
             pass
     oyun_map = {}
-    for of in sorted(OUT.glob("oyun_*.json")):
+    for of in sorted(OUT.glob("hemsire_oyun_*.json")):
         try:
             x = json.loads(of.read_text(encoding="utf-8"))
             oa = str(x.get("Oyuncu", "-")).strip()
@@ -183,7 +179,8 @@ with s2:
         st.success(f"🥇 1. SIRA (EN YÜKSEK ORTALAMA): **{lider['Aday']}** — Nihai Ortalama: **{lider['Nihai Ortalama (100)']} / 100**")
         st.dataframe(birlesik, width="stretch", hide_index=True)
     else:
-        st.info("Henüz mülakat veya iletişim arenası kaydı bulunmuyor.")
+        st.info("Henüz hemşirelik mülakatı veya iletişim arenası kaydı bulunmuyor.")
+
 with s3:
     st.subheader("🎯 Hemşirelikte Hasta İletişimi Arenası (10 Soruluk Hızlı Yarışma)")
     st.caption("Klinikte doğru terapötik iletişimi en hızlı seçen canlı podyumda zirveye çıkar!")
@@ -216,20 +213,19 @@ with s3:
             bonus = max(0, round((150 - sure) * 3)) if dogru > 0 else 0
             skor = dogru * 150 + bonus
             unvan = "👑 Efsanevi Klinik İletişim Ustası" if skor >= 1650 else ("🩺 Altın Empati Hemşiresi" if skor >= 1300 else ("⚡ Hızlı Triyaj Lideri" if skor >= 900 else "🌱 Gelişen Sağlık Elçisi"))
-            oyun_dosya = OUT / f"oyun_{int(time.time()*1000)}_{re.sub(r'[^a-zA-Z0-9]+', '_', y_ad)}.json"
+            oyun_dosya = OUT / f"hemsire_oyun_{int(time.time()*1000)}_{re.sub(r'[^a-zA-Z0-9]+', '_', y_ad)}.json"
             oyun_dosya.write_text(json.dumps({"Oyuncu": y_ad, "Unvan": unvan, "Toplam Puan": skor, "İsabet": f"{dogru}/10", "Süre": f"{sure} sn"}, ensure_ascii=False, indent=2), encoding="utf-8")
             st.balloons()
             st.success(f"Tebrikler {y_ad}! Unvanın: {unvan} - Puanın: {skor} ({dogru}/10 İsabet, {sure} sn)")
             karne = " - ".join([f"S{i+1}: {'✅' if sec[i]==q['d'] else '❌'}" for i, q in enumerate(OYUN)])
             st.info(f"Anlık Soru Karnen: {karne}")
     podyum_list = []
-    for of in sorted(OUT.glob("oyun_*.json")):
-        try:
-            podyum_list.append(json.loads(of.read_text(encoding="utf-8")))
-        except Exception:
-            pass
-    if podyum_list:
-        st.markdown("### 🏅 Canlı Hemşirelik İletişim Ustaları Podyumu")
-        sirali = sorted(podyum_list, key=lambda x: -x["Toplam Puan"])
-        st.dataframe(sirali, width="stretch", hide_index=True)
-
+for of in sorted(OUT.glob("hemsire_oyun_*.json")):
+try:
+podyum_list.append(json.loads(of.read_text(encoding="utf-8")))
+except Exception:
+pass
+if podyum_list:
+st.markdown("### 🏅 Canlı Hemşirelik İletişim Ustaları Podyumu")
+sirali = sorted(podyum_list, key=lambda x: -x["Toplam Puan"])
+st.dataframe(sirali, width="stretch", hide_index=True)
