@@ -99,9 +99,7 @@ st.sidebar.markdown(f"Aktif Link: {url}")
 s1, s2, s3 = st.tabs(["1. Tek Yönlü Mülakat (7 Soru)", "2. Yönetici Paneli", "3. İletişim Ustası Oyunu (10 Soru)"])
 
 with s1:
-    st.subheader("Sosyal Hizmetler Bölümü - Tek Yönlü Mülakat (7 Soru)")
-    ad = st.text_input("Adınız, Soyadınız ve Sınıfınız:", key="aday_ad")
-    if ad:
+ url = st.sidebar.text_input("Genel Yayın Linki:", value="https://streamlit.app")
         for i, q in enumerate(SORULAR, 1):
             st.markdown(f"#### {q['tur']}")
             sahne_gorseli("🤝", q["tur"], "Sosyal Hizmet Uzmanı Mülakat Sorusu", "#1e3a8a", "#2563eb")
