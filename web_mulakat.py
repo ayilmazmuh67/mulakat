@@ -95,14 +95,16 @@ st.sidebar.title("Salondan Katılım (QR)")
 url = st.sidebar.text_input("Genel Yayın Linki:", value="https://trycloudflare.com")
 st.sidebar.image(qr_olustur(url), width=260)
 st.sidebar.markdown(f"Aktif Link: {url}")
-
 s1, s2, s3 = st.tabs(["1. Tek Yönlü Mülakat (7 Soru)", "2. Yönetici Paneli", "3. İletişim Ustası Oyunu (10 Soru)"])
-
-with s1:
-url = st.sidebar.text_input("Genel Yayın Linki:", value="https://streamlit.app")
 st.sidebar.title("📱 Salondan Katılım (QR)")
 url = st.sidebar.text_input("Genel Yayın Linki:", value="https://streamlit.app")
 st.sidebar.image(qr_olustur(url), caption="Telefon Kamerasını Tutun", width=260)
+st.sidebar.markdown(f"**Aktif Link:** [{url}]({url})")
+s1, s2, s3 = st.tabs(["🩺 1. AI Sözlü Mülakat (7 Soru)", "🏆 2. Yönetici Paneli", "🎯 3. Hasta İletişimi Arenası (10 Soru)"])
+with s1:
+    st.subheader("🩺 Hemşirelik Bölümü — AI Sözlü Mülakat (7 Soru)")
+    ad = st.text_input("Adınız, Soyadınız ve Sınıfınız (Örn: Elif Kaya - 2. Sınıf):", key="aday_ad")
+    if ad:
         for i, q in enumerate(SORULAR, 1):
             st.markdown(f"#### {q['tur']}")
             sahne_gorseli("🤝", q["tur"], "Sosyal Hizmet Uzmanı Mülakat Sorusu", "#1e3a8a", "#2563eb")
