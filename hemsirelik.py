@@ -220,12 +220,12 @@ with s3:
             karne = " - ".join([f"S{i+1}: {'✅' if sec[i]==q['d'] else '❌'}" for i, q in enumerate(OYUN)])
             st.info(f"Anlık Soru Karnen: {karne}")
     podyum_list = []
-for of in sorted(OUT.glob("hemsire_oyun_*.json")):
-try:
-podyum_list.append(json.loads(of.read_text(encoding="utf-8")))
-except Exception:
-pass
-if podyum_list:
-st.markdown("### 🏅 Canlı Hemşirelik İletişim Ustaları Podyumu")
-sirali = sorted(podyum_list, key=lambda x: -x["Toplam Puan"])
-st.dataframe(sirali, width="stretch", hide_index=True)
+    for of in sorted(OUT.glob("hemsire_oyun_*.json")):
+        try:
+            podyum_list.append(json.loads(of.read_text(encoding="utf-8")))
+        except Exception:
+            pass
+    if podyum_list:
+        st.markdown("### 🏅 Canlı Hemşirelik İletişim Ustaları Podyumu")
+        sirali = sorted(podyum_list, key=lambda x: -x["Toplam Puan"])
+        st.dataframe(sirali, width="stretch", hide_index=True)
