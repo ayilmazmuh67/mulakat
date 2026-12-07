@@ -43,7 +43,6 @@ SORULAR_OZEL = [
 ]
 
 SORULAR_KAMU = [
-   SORULAR_KAMU = [
     {"id": "K1", "tur": "1. Kamu Hizmeti ve Motivasyon", "soru": "Kendinizi kısaca tanıtır mısınız? Mezun olduktan sonra özel şirketler yerine neden devlet kurumlarında (kamuda) çalışmak istersiniz?", "kriter": ["kamu", "toplum", "fayda", "hizmet", "devlet", "millet", "insan", "etik", "katkı", "yardım"], "yasak": ["sadece garanti", "rahat olduğu için"]},
     {"id": "K2", "tur": "2. Vatandaşla Empati ve Kurallar", "soru": "Kurallar gereği talebi kabul edilemeyen ama çok zor durumda olduğunu söyleyen bir vatandaşa, hem kuralları bozmadan hem de onu kırmadan nasıl yardımcı olursunuz?", "kriter": ["kural", "mevzuat", "empati", "dinle", "açıkla", "sakin", "alternatif", "yönlendir", "saygı", "çözüm"], "yasak": ["kuralı bozarım", "bağırırım", "kovarım"]},
     {"id": "K3", "tur": "3. Adalet ve Eşitlik İlkesi", "soru": "Kamu kurumunda çalışırken çok yakın bir arkadaşınız veya akrabanız sizden sırasında öne geçmeyi isterse ona nasıl davranırsınız?", "kriter": ["eşit", "tarafsız", "adalet", "sıra", "kural", "etik", "reddederim", "açıkla", "hak", "dürüst"], "yasak": ["yardımcı olurum", "öne alırım"]},
