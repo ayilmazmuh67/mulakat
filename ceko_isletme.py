@@ -76,7 +76,7 @@ def ses_coz(audio_bytes):
         tepe = float(np.max(np.abs(audio)))
         if tepe > 0.0005:
             audio = (audio / tepe) * 0.9
-        res = model.transcribe(audio, language="tr", fp16=False, beam_size=2, temperature=0.0, initial_prompt="Merhaba, çalışma ekonomisi ve işletme öğrencisiyim. Performans, verimlilik, maliyet, kârlılık, iş etiği, çatışma yönetimi, müşteri memnuniyeti, insan kaynakları.")
+        res = model.transcribe(audio, language="tr", fp16=False, beam_size=2, temperature=0.0, initial_prompt="Merhaba, çalışma ekonomisi ve işletme öğrencisiyim. Performans, verimlilik, maliyet, kârlılık, iş etiği, çatışma yönetimi, duygusal zeka, insan kaynakları.")
         return res.get("text", "").strip()
     except Exception:
         return ""
@@ -110,7 +110,7 @@ url = st.sidebar.text_input("Genel Yayın Linki:", value="https://streamlit.app"
 st.sidebar.image(qr_olustur(url), caption="Telefon Kamerasını Tutun", width=260)
 st.sidebar.markdown(f"**Aktif Link:** [{url}]({url})")
 
-s1, s2, s3 = st.tabs(["💼 1. AI Sözlü Mülakat (7 Soru)", "🏆 2. Yönetici Paneli", "🎯 3. Yönetim & İletişim Arenası (10 Soru)"])
+s1, s2, s3 = st.tabs(["💼 1. AI Sözlü Mülakat (7 Soru)", "🏆 2. Yönetici Paneli", "🧠 3. Duygusal Zeka (EQ) Arenası (10 Soru)"])
 
 with s1:
     st.subheader("💼 ÇEKO & İşletme Bölümü — AI Sözlü Mülakat (7 Soru)")
@@ -142,7 +142,7 @@ with s1:
             st.success(f"Tebrikler {ad}! ÇEKO & İşletme Mülakat Puanınız: {genel}/100")
 
 with s2:
-    st.subheader("🏆 Yönetici & Akademisyen Değerlendirme Paneli (%50 AI Mülakat + %50 Yönetim Arenası)")
+    st.subheader("🏆 Yönetici & Akademisyen Değerlendirme Paneli (%50 AI Mülakat + %50 Duygusal Zeka Arenası)")
     if st.button("🔄 Tüm Sonuçları Yenile"):
         st.rerun()
     mul_map = {}
@@ -154,7 +154,7 @@ with s2:
         except Exception:
             pass
     oyun_map = {}
-    for of in sorted(OUT.glob("ceko_oyun_*.json")):
+    for of in sorted(OUT.glob("ceko_eq_*.json")):
         try:
             x = json.loads(of.read_text(encoding="utf-8"))
             oa = str(x.get("Oyuncu", "-")).strip()
@@ -169,33 +169,33 @@ with s2:
             ma, mp, mg = mul_map.get(k, ("", 0.0, "AI Mülakatı bekleniyor"))
             oa, op, ou = oyun_map.get(k, ("", 0.0, "-"))
             nihai = round((mp * 0.50) + (op * 0.50), 1)
-            birlesik.append({"Aday": ma if ma else oa, "Nihai Ortalama (100)": nihai, "AI Mülakat (100)": mp, "Yönetim Arenası (100)": op, "Arena Unvanı": ou, "Geliştirilebilir Yanlar": mg})
+            birlesik.append({"Aday": ma if ma else oa, "Nihai Ortalama (100)": nihai, "AI Mülakat (100)": mp, "Duygusal Zeka (100)": op, "EQ Unvanı": ou, "Geliştirilebilir Yanlar": mg})
         birlesik.sort(key=lambda r: (-r["Nihai Ortalama (100)"], -r["AI Mülakat (100)"]))
         for idx, r in enumerate(birlesik, 1):
             r["Sıra"] = idx
-        cols = ["Sıra", "Aday", "Nihai Ortalama (100)", "AI Mülakat (100)", "Yönetim Arenası (100)", "Arena Unvanı", "Geliştirilebilir Yanlar"]
+        cols = ["Sıra", "Aday", "Nihai Ortalama (100)", "AI Mülakat (100)", "Duygusal Zeka (100)", "EQ Unvanı", "Geliştirilebilir Yanlar"]
         birlesik = [{c: r[c] for c in cols} for r in birlesik]
         lider = next(iter(birlesik))
         st.success(f"🥇 1. SIRA (EN YÜKSEK ORTALAMA): **{lider['Aday']}** — Nihai Ortalama: **{lider['Nihai Ortalama (100)']} / 100**")
         st.dataframe(birlesik, width="stretch", hide_index=True)
     else:
-        st.info("Henüz ÇEKO & İşletme mülakatı veya yönetim arenası kaydı bulunmuyor.")
+        st.info("Henüz ÇEKO & İşletme mülakatı veya Duygusal Zeka arenası kaydı bulunmuyor.")
 with s3:
-    st.subheader("🎯 İş Dünyasında İletişim & Yönetim Arenası (10 Soruluk Hızlı Yarışma)")
-    st.caption("Kurumsal krizleri en doğru liderlik ve iletişim hamlesiyle çözen canlı podyumda zirveye çıkar!")
+    st.subheader("🧠 İş Hayatında Duygusal Zeka (EQ) Arenası (10 Soruluk Hızlı Yarışma)")
+    st.caption("Öz-farkındalık, öfke kontrolü ve empati reflekslerini en hızlı kullanan canlı podyumda zirveye çıkar!")
     OYUN = [
-        {"s": "1. 🥪 Sandviç Tekniği: Çalışana olumsuz geri bildirim verirken motivasyonu kırmayan profesyonel yöntem hangisidir?", "o": ["A) Herkesin içinde hatasını söylemek", "B) Önce güçlü yönünü takdir etmek, ardından gelişim alanını net belirtmek ve destekle bitirmek", "C) Hiç söylemeyip performans puanını düşürmek", "D) Sadece e-posta ile uyarmak"], "d": 1},
-        {"s": "2. 💣 'Sen Dili' Toplantı Tuzağı: Proje geciktiğinde ekip lideri hangi cümleyi kurarsa çatışma çıkarır?", "o": ["A) Takvimde nerede tıkandığımızı birlikte görelim", "B) Süreci hızlandırmak için hangi desteğe ihtiyacınız var?", "C) Sizin yüzünüzden bütün ekip geride kaldı, hiç sorumluluk almıyorsunuz!", "D) Önceliklerimizi yeniden sıralayalım"], "d": 2},
-        {"s": "3. 👂 Aktif Müşteri Dinleme: Şikayetçi bir müşteri telefonda öfkeyle konuşurken ilk hamleniz ne olmalıdır?", "o": ["A) Sözünü kesip şirket kurallarını okumak", "B) Sözünü kesmeden dinlemek, duygusunu anladığınızı belirtmek ve sorunu özetleyerek onay almak", "C) Başka bir departmana aktarmak", "D) Haklı olmadığını kanıtlamak"], "d": 1},
-        {"s": "4. 📊 İkna Psikolojisi: Üst yönetime yeni bir bütçe veya proje önerirken en etkili ikna aracı hangisidir?", "o": ["A) Çok heyecanlı konuşmak", "B) Somut veriler, maliyet-fayda analizi ve yatırım getirisi (ROI) göstermek", "C) Rakiplerin ne yaptığını tahmin etmek", "D) Uzun bir teorik sunum hazırlamak"], "d": 1},
-        {"s": "5. 🔥 Tükenmişlik (Burnout) Sinyali: En başarılı çalışanınız son haftalarda sessizleşti ve toplantılara katılmıyor. Lider yaklaşımı nedir?", "o": ["A) Performansı düşerse uyarırım", "B) İş yükünü artırıp meşgul ederim", "C) Birebir samimi bir görüşme planlayıp iş yükünü ve iyi oluş halini sorarım", "D) Görmezden gelirim"], "d": 2},
-        {"s": "6. 🤝 Kazan-Kazan (Win-Win) Müzakere: Tedarikçi fiyat artışı istediğinde uzun vadeli kazan-kazan çözümü hangisidir?", "o": ["A) İlişkiyi anında kesmek", "B) Tüm zammı sorgusuz kabul etmek", "C) Uzun süreli sözleşme veya toplu alım garantisi karşılığında birim fiyat avantajı müzakere etmek", "D) Ödemeleri geciktirmek"], "d": 2},
-        {"s": "7. 🌉 Yapıcı 'Ben Dili': Toplantılara sürekli hazırlıksız gelen ekip arkadaşına en profesyonel geri bildirim hangisidir?", "o": ["A) Çok disiplinsizsin!", "B) Toplantıya veriler hazır gelmediğinde karar almamız gecikiyor ve zaman planımız aksıyor", "C) Bir daha toplantıya gelme", "D) Yöneticiye şikayet edeceğim"], "d": 1},
-        {"s": "8. 🎯 Yetki Devri (Delegasyon): Yönetici işleri ekibine devrederken hangi hatayı yapmamalıdır?", "o": ["A) Hedefi ve beklentiyi net açıklamak", "B) Yetkiyi verip her 10 dakikada bir işe müdahale etmek (Mikro yönetim)", "C) Gerekli kaynakları sağlamak", "D) Sonuçları birlikte değerlendirmek"], "d": 1},
-        {"s": "9. 🛡️ Etik İkilem Refleksi: Satış hedefini tutturmak için müşteriye eksik bilgi verilmesi istendiğinde kurumsal duruş nedir?", "o": ["A) Sadece bu seferlik uygulamak", "B) Şeffaflık ve uzun vadeli müşteri güveninin kısa vadeli satıştan önemli olduğunu belirterek reddetmek", "C) Başka bir arkadaşa devretmek", "D) Sessiz kalmak"], "d": 1},
-        {"s": "10. 🏆 Final (Yönetici vs. Lider): Modern iş dünyasında 'Yönetici' ile 'Lider' arasındaki en temel fark nedir?", "o": ["A) Yönetici daha yüksek maaş alır", "B) Yönetici süreçleri ve kuralları kontrol eder; Lider ise vizyon oluşturur, ilham verir ve ekibin potansiyelini açığa çıkarır", "C) Lider sadece toplantı yapar", "D) İkisi tamamen aynıdır"], "d": 1}
+        {"s": "1. 🪞 Öz-Farkındalık: Büyük bir sunuma 5 dakika kala kalbiniz çok hızlı atıyor ve elleriniz titriyor. Yüksek EQ'lu tepki hangisidir?", "o": ["A) Panikleyip sunumu iptal etmek", "B) Heyecanlandığımı fark ediyorum, bu bana önem verdiğimi gösterir; derin nefes alıp odaklanabilirim demek", "C) Ekip arkadaşlarını suçlamak", "D) Hiçbir şey hissetmiyormuş gibi davranmak"], "d": 1},
+        {"s": "2. 🧊 Öz-Düzenleme (Dürtü Kontrolü): Yöneticiniz herkesin içinde raporunuzu haksız yere sertçe eleştirdi. İlk hamleniz ne olur?", "o": ["A) Aynı sertlikte anında karşılık vermek", "B) Öfke anında tepki vermeyip sakinleştikten sonra birebir görüşme talep ederek verileri paylaşmak", "C) Toplantıyı terk edip kapıyı çarpmak", "D) Sosyal medyada ima yapmak"], "d": 1},
+        {"s": "3. 🧭 Duygusal Empati: Terfi bekleyen ama alamayan iş arkadaşınız masasında sessizce oturuyor. Yüksek EQ yaklaşımı hangisidir?", "o": ["A) Zaten hak etmemiştin demek", "B) Hayal kırıklığı yaşadığını görüyorum, bir kahve içip konuşmak ister misin diyerek yanında olmak", "C) Kendi başarılarını anlatmak", "D) Görmezden gelip yanından geçmek"], "d": 1},
+        {"s": "4. 🔥 İçsel Motivasyon: Aylardır üzerinde çalıştığınız proje bütçe kısıtlaması nedeniyle iptal edildi. EQ lideri nasıl toparlanır?", "o": ["A) Artık hiçbir şeye emek vermem demek", "B) Hayal kırıklığını kabul edip bu süreçte öğrenilen becerileri yeni bir projeye aktarmak", "C) Tüm ekibin moralini bozmak", "D) Şirketten soğumak"], "d": 1},
+        {"s": "5. 🎭 Sosyal Farkındalık (Ekip İklimi): Toplantıda iki departman arasında gerilim yükseldi ve kimse konuşmuyor. Ortamı nasıl yumuşatırsınız?", "o": ["A) Gerilimi görmezden gelip sunuma devam etmek", "B) Şu an herkesin çok yoğun ve gergin olduğunu hissediyorum, 5 dakika ara verip ortak hedefimize odaklanalım mı demek", "C) Taraf tutup bir grubu eleştirmek", "D) Toplantıyı hemen bitirmek"], "d": 1},
+        {"s": "6. 📩 Dijital EQ (E-posta Tuzağı): Çok sinirlendirici bir e-posta aldığınızda en sağlıklı duygusal zeka kuralı nedir?", "o": ["A) Sinirle hemen uzun bir cevap yazıp göndermek", "B) Cevabı taslak olarak yazıp en az 2 saat bekledikten sonra sakin kafayla tekrar okumak", "C) Tüm yöneticileri CC'ye ekleyip şikayet etmek", "D) Büyük harflerle cevap vermek"], "d": 1},
+        {"s": "7. 🌱 Gelişim Odaklılık: Performans değerlendirmesinde 'Zaman yönetimi zayıf' geri bildirimi alan yüksek EQ'lu kişi ne yapar?", "o": ["A) Savunmaya geçip bahaneler üretmek", "B) Geri bildirimi kişisel saldırı değil gelişim fırsatı görüp somut plan istemek", "C) Değerlendirmeyi yapan yöneticiye küsmek", "D) İş yükünü başkalarına atmak"], "d": 1},
+        {"s": "8. 🤝 Psikolojik Güvenlik: Ekibinizdeki yeni mezun bir çalışan toplantıda yanlış bir fikir söylediğinde lider ne yapmalıdır?", "o": ["A) Böyle saçma fikir mi olur demek", "B) Katkısı için teşekkür edip fikrin hangi yönünün geliştirilebileceğini yapıcı biçimde sormak", "C) Sözünü kesip başkasına geçmek", "D) Gülümseyip geçiştirmek"], "d": 1},
+        {"s": "9. ⚖️ Sınır Koyma ve Hayır Diyebilme: İş yükünüz doluyken başka bir birim acil ama önemsiz bir iş istediğinde EQ yaklaşımı hangisidir?", "o": ["A) Kırmamak için kabul edip kendi işlerini aksatmak", "B) İhtiyacınızı anlıyorum ancak şu anki öncelikli teslimlerim nedeniyle buna ancak yarın sabah destek olabilirim demek", "C) Sertçe ben sizin elemanınız değilim demek", "D) Mesajı görüldü bırakıp cevap vermemek"], "d": 1},
+        {"s": "10. 🏆 Final (IQ vs. EQ): İş dünyasında yüksek IQ kapıları açarken yüksek EQ neyi sağlar?", "o": ["A) Sadece teknik sınavları geçmeyi", "B) Kriz anlarında duyguları yönetmeyi, güven inşa etmeyi ve ekipleri ortak hedefte birleştirmeyi", "C) Tek başına çalışmayı", "D) Kuralları esnetmeyi"], "d": 1}
     ]
-    G_KART = [("🥪","Geri Bildirim Sanatı","Sandviç Tekniği","#1e3a8a","#2563eb"),("💣","Toplantı Mayını","Sen Dili vs. Yapıcı Liderlik","#991b1b","#dc2626"),("👂","Müşteri Dinleme","Şikayet Yönetimi","#065f46","#059669"),("📊","Veriyle İkna","Maliyet-Fayda Analizi","#4c1d95","#7c3aed"),("🔥","Çalışan Bağlılığı","Tükenmişlik Önleme","#92400e","#d97706"),("🤝","Kazan-Kazan Müzakere","Stratejik İşbirliği","#0f766e","#14b8a6"),("🌉","Ben Dili Köprüsü","Profesyonel Sınırlar","#155e75","#06b6d4"),("🎯","Etkili Delegasyon","Mikro Yönetim Tuzağı","#3730a3","#6366f1"),("🛡️","Kurumsal Etik","Şeffaflık ve Güven","#86198f","#c026d3"),("🏆","Liderlik Vizyonu","Yönetici ve Lider Farkı","#b45309","#f59e0b")]
+    G_KART = [("🪞","Öz-Farkındalık","Duyguyu Tanıma Gücü","#4c1d95","#7c3aed"),("🧊","Öz-Düzenleme","Öfke ve Dürtü Kontrolü","#1e3a8a","#2563eb"),("🧭","Duygusal Empati","Başkasının Yerine Geçme","#065f46","#059669"),("🔥","İçsel Motivasyon","Yılmazlık ve Toparlanma","#92400e","#d97706"),("🎭","Sosyal Farkındalık","Ekip İklimini Okuma","#0f766e","#14b8a6"),("📩","Dijital EQ","Sakin İletişim Refleksi","#991b1b","#dc2626"),("🌱","Gelişim Zihniyeti","Eleştiriyi Güce Çevirme","#155e75","#06b6d4"),("🤝","Psikolojik Güvenlik","Kapsayıcı Liderlik","#3730a3","#6366f1"),("⚖️","Sağlıklı Sınırlar","Nazikçe Hayır Diyebilme","#86198f","#c026d3"),("🏆","EQ Liderliği","Duygusal Zeka Şampiyonu","#b45309","#f59e0b")]
     y_ad = st.text_input("Oyuncu Adın / Bölümün (Örn: Emre Demir - İşletme 2):", key="arena_ad")
     if y_ad:
         t0 = st.session_state.setdefault("arena_t0", time.time())
@@ -204,27 +204,27 @@ with s3:
             ik, b1, b2, c1, c2 = G_KART[idx % len(G_KART)]
             sahne_gorseli(ik, b1, b2, c1, c2)
             st.markdown(f"**{q['s']}**")
-            c = st.radio("İşaretle:", q["o"], key=f"il_{idx}", index=None)
+            c = st.radio("İşaretle:", q["o"], key=f"eq_{idx}", index=None)
             sec.append(q["o"].index(c) if c else -1)
-        if st.button("🚀 Cevapları Gönder ve Podyuma Çık!", type="primary"):
+        if st.button("🚀 EQ Yanıtlarını Gönder ve Podyuma Çık!", type="primary"):
             sure = round(time.time() - t0, 1)
             dogru = sum(1 for i, q in enumerate(OYUN) if sec[i] == q["d"])
             bonus = max(0, round((150 - sure) * 3)) if dogru > 0 else 0
             skor = dogru * 150 + bonus
-            unvan = "👑 Efsanevi Strateji & İK Lideri" if skor >= 1650 else ("💼 Altın Yönetim Uzmanı" if skor >= 1300 else ("⚡ Hızlı Kriz Çözücü" if skor >= 900 else "🌱 Gelişen İş Dünyası Elçisi"))
-            oyun_dosya = OUT / f"ceko_oyun_{int(time.time()*1000)}_{re.sub(r'[^a-zA-Z0-9]+', '_', y_ad)}.json"
+            unvan = "👑 Efsanevi EQ & Liderlik Ustası" if skor >= 1650 else ("🧠 Altın Empati Stratejisti" if skor >= 1300 else ("⚡ Hızlı Duygu Yönetimi Lideri" if skor >= 900 else "🌱 Gelişen EQ Elçisi"))
+            oyun_dosya = OUT / f"ceko_eq_{int(time.time()*1000)}_{re.sub(r'[^a-zA-Z0-9]+', '_', y_ad)}.json"
             oyun_dosya.write_text(json.dumps({"Oyuncu": y_ad, "Unvan": unvan, "Toplam Puan": skor, "İsabet": f"{dogru}/10", "Süre": f"{sure} sn"}, ensure_ascii=False, indent=2), encoding="utf-8")
             st.balloons()
             st.success(f"Tebrikler {y_ad}! Unvanın: {unvan} - Puanın: {skor} ({dogru}/10 İsabet, {sure} sn)")
             karne = " - ".join([f"S{i+1}: {'✅' if sec[i]==q['d'] else '❌'}" for i, q in enumerate(OYUN)])
-            st.info(f"Anlık Soru Karnen: {karne}")
+            st.info(f"Anlık EQ Karnen: {karne}")
     podyum_list = []
-    for of in sorted(OUT.glob("ceko_oyun_*.json")):
+    for of in sorted(OUT.glob("ceko_eq_*.json")):
         try:
             podyum_list.append(json.loads(of.read_text(encoding="utf-8")))
         except Exception:
             pass
     if podyum_list:
-        st.markdown("### 🏅 Canlı ÇEKO & İşletme Yönetim Arenası Podyumu")
+        st.markdown("### 🏅 Canlı ÇEKO & İşletme Duygusal Zeka (EQ) Podyumu")
         sirali = sorted(podyum_list, key=lambda x: -x["Toplam Puan"])
         st.dataframe(sirali, width="stretch", hide_index=True)
