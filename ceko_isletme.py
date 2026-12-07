@@ -162,7 +162,7 @@ with s2:
             (OUT / f"ceko_kamu_{int(time.time()*1000)}_{re.sub(r'[^a-zA-Z0-9]+', '_', ad2)}.json").write_text(json.dumps(kayit, ensure_ascii=False, indent=2), encoding="utf-8")
             st.balloons()
             st.success(f"Tebrikler {ad2}! 2. Sınav (Kamu Mülakatı) Puanınız: {genel}/100")
-            with s3:
+with s3:
     st.subheader("🧠 3. Sınav: Duygusal Zeka (EQ) Arenası (7 Soru)")
     st.caption("7 iş hayatı senaryosunda doğru EQ tepkisini seçin! Her doğru cevap + Hız Bonusu ile 100 üzerinden puanlanır.")
     OYUN = [
