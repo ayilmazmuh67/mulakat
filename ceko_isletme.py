@@ -104,7 +104,7 @@ url = st.sidebar.text_input("Genel Yayın Linki:", value="https://mulakat-iviwla
 st.sidebar.image(qr_olustur(url), caption="Telefon Kamerasını Tutun", width=260)
 st.sidebar.markdown(f"**Aktif Link:** [{url}]({url})")
 
-s1, s2, s3, s4 = st.tabs(["💼 1. Özel Sektör Mülakat (7 Soru)", "🏛️ 2. Kamu Kariyer Mülakat (7 Soru)", "🧠 4. Duygusal Zeka (EQ) Arenası", "🏆 3. Yönetici Paneli"])
+s1, s2, s3, s4 = st.tabs(["💼 1. Özel Sektör Mülakat (7 Soru)", "🏛️ 2. Kamu Kariyer Mülakat (7 Soru)", "🏆 3. Yönetici Paneli","🧠 4. Duygusal Zeka (EQ) Arenası"])
 
 with s1:
     st.subheader("💼 ÇEKO & İşletme — Özel Sektör & İK Mülakatı (7 Soru)")
