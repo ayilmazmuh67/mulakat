@@ -100,7 +100,7 @@ def puanla_liste(soru_listesi, cevap_map):
     return genel, zayif
 
 st.sidebar.title("📱 ÇEKO & İşletme Katılım (QR)")
-url = st.sidebar.text_input("Genel Yayın Linki:", value="https://streamlit.app")
+url = st.sidebar.text_input("Genel Yayın Linki:", value="https://mulakat-iviwlamzptu3qus87zaanz.streamlit.app/")
 st.sidebar.image(qr_olustur(url), caption="Telefon Kamerasını Tutun", width=260)
 st.sidebar.markdown(f"**Aktif Link:** [{url}]({url})")
 
